@@ -1,5 +1,3 @@
-# DAO DAO Contracts Design
-
 The DAO DAO v1 contracts are designed to be modular and pluggable. The
 vision is that with sufficiently modular contracts any portion can be
 swapped out at will in response to a security vulnerability, bug, or
