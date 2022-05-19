@@ -14,8 +14,8 @@ properties:
    performed.
 
 Imagine the following scenario: a vulnerability in a DAO DAO module is
-discovered. It either may not be immediately exploited or may not be
-currently known. A possible mitigation is known. The subDAO delegated
+discovered. It either may not be immediately exploitable or may not be
+publicly known. A possible mitigation is known. The subDAO delegated
 upgrade authority may then:
 
 1. Create a proposal to swap out the offending module, pausing the
