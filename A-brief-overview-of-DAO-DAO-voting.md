@@ -131,3 +131,21 @@ total_vote_turnout >= total_possible_votes * quorum
 The code for doing these calculations can be found in proposal modules
 and in the [voting
 package](https://github.com/DA0-DA0/dao-contracts/blob/41898e17ab4f8f4d67b7217927656a3623661dd9/packages/voting/src/voting.rs).
+
+### Revoting
+
+The DAO DAO [single choice proposal
+module](https://github.com/DA0-DA0/dao-contracts/tree/898cc5d511f3a41910797d2a566c305c72e372d6/contracts/cw-proposal-single)
+optionally supports changing votes after they are cast via the
+`allow_revoting` config option. If revoting is enabled proposals will
+not pass or be rejected until they have expired. Once the proposal has
+expired votes are counted in the standard way and the winning option
+is determined.
+
+Consumers of vote hooks ought to be aware of the possibility of
+revoting and adjust their logic appropriately. For example, someone
+writing an incentivised voting contract should be sure that voting
+rewards are not paid out more than once if an address revotes. The
+vote hook does not include information about if the vote was a
+revote.
+
