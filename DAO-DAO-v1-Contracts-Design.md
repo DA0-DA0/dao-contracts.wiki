@@ -98,6 +98,10 @@ core module outside of the regular governance flow and can only be
 removed / updated by the admin. Having this admin functionality allows
 parent DAOs to exercise some control over subDAOs.
 
+Note that the admin is not able to execute messages on a paused subDAO.
+Future versions of the core contract may support this. Please let us
+know if you have an immediate use case for this.
+
 ## Items
 
 ```
