@@ -1,3 +1,14 @@
+# Happenings
+
+- Audit
+- DEX owned aribtrage
+- Fund distributor
+- Module upgrade proposal module
+- CodeCov setup
+- v1 UI / creation wizard.
+- Featured DAOs on homepage.
+
+
 The DAO DAO v1 contracts are designed to be modular and pluggable. The
 vision is that with sufficiently modular contracts any portion can be
 swapped out at will in response to a security vulnerability, bug, or
@@ -78,6 +89,14 @@ calling the `UpdateVotingModule` and `UpdateGovernanceModules` methods
 on itself. In practice this occurs by proposal modules sending a
 execute hook that will cause the core contract to call that method
 on itself.
+
+### Core contract admin
+
+To better support subDAOs the core contract may also be instantiated
+with an admin. This admin has the ability to execute messages on the
+core module outside of the regular governance flow and can only be
+removed / updated by the admin. Having this admin functionality allows
+parent DAOs to exercise some control over subDAOs.
 
 ## Items
 
