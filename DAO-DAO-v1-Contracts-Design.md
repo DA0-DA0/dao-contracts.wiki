@@ -83,13 +83,25 @@ on itself.
 
 To better support subDAOs the core contract may also be instantiated
 with an admin. This admin has the ability to execute messages on the
-core module outside of the regular governance flow and can only be
-removed / updated by the admin. Having this admin functionality allows
-parent DAOs to exercise some control over subDAOs.
+core module outside of the regular governance flow. The current admin
+may also nominate new admins or remove themselves. Having this admin
+functionality allows parent DAOs to exercise some control over
+subDAOs.
 
-Note that the admin is not able to execute messages on a paused subDAO.
-Future versions of the core contract may support this. Please let us
-know if you have an immediate use case for this.
+The process for assigning a new admin has two steps:
+
+1. The current admin nominates a new admin.
+2. The new admin accepts the nomination and becomes the admin.
+
+These are accomplished via the `NominateAdmin` and
+`AcceptAdminNomination` messages. The current admin may, at any time,
+withdraw their nomination by executing a `WithdrawAdminNomination`
+message. In order to nominate a new admin any outstanding nomination
+must be withdrawn.
+
+The admin is not able to execute messages on a paused subDAO.  Future
+versions of the core contract may support this. Please let us know if
+you have an immediate use case for this.
 
 ## Items
 
@@ -104,11 +116,9 @@ know if you have an immediate use case for this.
 ```
 
 Items are key value pairs stored in the core contract. Their key is a
-string and their value is an address of a contract that key refers
-to. For example, a core contract that has a notion of groups of users
-(ex. Alice belongs to the dev team) might have a key which is
-`"groups"` with a value being an address of a contract that manages
-these groups.
+string and their value is a string. One may use these to store
+information like the social media addresses of a DAO, or the contract
+address of a related smart contract.
 
 The core contract may add and remove these items by calling the
 `SetItem` and `RemoveItem` methods on itself. In practice this occurs
