@@ -160,7 +160,7 @@ core module actually implements as sufficiently custom proposal
 modules may query the module directly and may only be compatible with
 specific voting systems.
 
-## Proposal contracts
+## Proposal modules
 
 ```
  +----------------+                    +--------------+
@@ -183,6 +183,13 @@ kind of proposal and voting system. For example, they might support
 ranked choice voting, multiple choice voting, or quadratic voting. In
 practice, this is not enforced and a core contract may register any
 proposal contract it would like.
+
+`cw-proposal-single` is the standard proposal contract and allows for
+single choice (yes or no) voting. Proposal contracts can manage
+multiple proposals so a new one is not created for each proposal. In
+the case of `cw-proposal-single` the contract implements a variety of
+queries to help the frontend display proposal information. Future
+proposal module authors may consider implementing a similar interface.
 
 ## Frontend integration
 
