@@ -6,4 +6,5 @@ With the implementation of v1, DAO proposal modules can now feature hooks that n
 This hook is fired when a new proposal hook is created and simply provides the `id` of the proposal in its message.
 ### Proposal Status Changed Hook
 This hook is fired when a proposal changes status. A state machine with all the transitions between proposal statuses can be seen below:
+
 ![image](https://user-images.githubusercontent.com/46447937/175423075-9325ddef-c1c4-4d0a-abc2-da31cb9cb2a0.png)
