@@ -462,7 +462,7 @@ contract's code to the `cw4_group.wasm` file.
 
 ### cw20_stake
 
-To verify a cw4_group contract, first find it's address by running:
+To verify a cw20_stake contract, first find it's address by running:
 
 ```
 junod query wasm contract-state smart <VOTING_ADDRESS> '{"staking_contract": {}}'
