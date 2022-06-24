@@ -11,4 +11,6 @@ This hook is fired when a new proposal hook is created and simply provides the `
 ### Proposal Status Changed Hook
 This hook is fired when a proposal changes status. A state machine with all the transitions between proposal statuses can be seen below:
 
-image::https://user-images.githubusercontent.com/46447937/175423075-9325ddef-c1c4-4d0a-abc2-da31cb9cb2a0.png[Proposal status transitions]
+
+![voting-flow](https://user-images.githubusercontent.com/30676292/175435913-24b7d092-51a4-47f7-b816-de3141eb45f4.jpg)
+
