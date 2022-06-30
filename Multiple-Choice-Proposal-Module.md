@@ -44,7 +44,7 @@ pub struct CheckedMultipleChoiceOption {
 }
 ```
 
-The `[MultipleChoiceOptions.into_checked](https://github.com/DA0-DA0/dao-contracts/blob/452c7747afa7bc47066668426f9d0f52260851c8/contracts/cw-proposal-multiple/src/state.rs#L85)` method will append a "None of the Above" choice to the options vector. Additionally, it will append an "index" member in each option struct that denotes the given option's position in the options vector. This allows an option index to be used to select a vote in execute_vote: 
+The [MultipleChoiceOptions.into_checked](https://github.com/DA0-DA0/dao-contracts/blob/452c7747afa7bc47066668426f9d0f52260851c8/contracts/cw-proposal-multiple/src/state.rs#L85) method will append a "None of the Above" choice to the options vector. Additionally, it will append an "index" member in each option struct that denotes the given option's position in the options vector. This allows an option index to be used to select a vote in execute_vote: 
 
 ```
 pub struct MultipleChoiceVote {
