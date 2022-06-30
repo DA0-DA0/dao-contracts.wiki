@@ -6,8 +6,6 @@ This proposal module can be configured with one of two "voting strategies": eith
 
 A multiple choice proposal can have a maximum of 10 other choices. Every proposal will also have a "None of the Above" option. This is analogous to "Abstain" in single-choice voting and allows proposals with only unfavorable options to be rejected.
 
-A multiple choice proposal will also always be rejected if the quorum is unmet or if there is a tie.
-
 ## Module Design
 
 A user may create a multiple choice proposal with an `ExecuteMsg::Propose` message: 
