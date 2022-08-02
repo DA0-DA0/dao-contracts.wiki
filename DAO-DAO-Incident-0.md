@@ -122,7 +122,9 @@ The proposal module with this bug has 95% test coverage. Those tests
 do a good job at verifying that the proposal module correctly performs
 actions it is designed to do. The proposal module has also been
 subject to an external audit by Security DAO which similarly did not
-reveal these issues.
+reveal these issues. By the "book" we did fine.
+
+This experience does a lot to underscore the importance of adversarial testing. We can do better about writing tests that should fail to test both happy and sad execution paths.
 
 These vulnerabilities went unnoticed due to a lack of tests that checked for unallowed actions. Moving forward, it is important that we emphasize testing both that
 our code behaves correctly and that it does not allow additional
