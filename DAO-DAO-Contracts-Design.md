@@ -105,7 +105,7 @@ on itself. In practice this occurs by proposal modules sending a
 execute hook that will cause the core contract to call that method
 on itself.
 
-### Core contract admin
+### subDAOs
 
 To better support subDAOs the core contract may also be instantiated
 with an admin. This admin has the ability to execute messages on the
@@ -127,7 +127,7 @@ must be withdrawn.
 
 The admin is not able to execute messages on a paused subDAO.  Future
 versions of the core contract may support this. Please let us know if
-you have an immediate use case for this.
+you have a use case for this.
 
 ## Items
 
