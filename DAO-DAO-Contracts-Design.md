@@ -1,21 +1,47 @@
-The DAO DAO v1 contracts are designed to be modular and pluggable. The
-vision is that with sufficiently modular contracts any portion can be
-swapped out at will in response to a security vulnerability, bug, or
-upgrade.
+# DAO DAO Contracts Design
 
-At a high level, the contracts consist of four parts:
+The DAO DAO contracts are governance Lego blocks. They are designed to
+be pluggable and upgradable. This enables highly customizable
+governance configurations that are upgradable in the face of
+vulnerabilities or bugs.
 
-1. A core contract which manages addition and removal of modules,
-   execution of messages, and holding of native tokens.
-2. A voting contract which handles determining the voting power and
-   membership status of addresses.
-3. Any number of proposal contracts which handle voting and
-   proposals. These allow for different kinds of voting (ranked
-   choice, anonymous) to be associated with a core contract.
-4. Any number of item contracts which may be associated with the
-   core contract. These handle things like non-native token
-   ownership, groups, and whatever other state / logic we'd like to
-   associate with governance down the line.
+Each DAO is composed of at least three modules:
+
+1. A [core
+   module](https://github.com/DA0-DA0/dao-contracts/tree/cef33570e41c52b04acd692cdd527c836185fd13/contracts/cw-core). This
+   handles execution of messages on behalf of the DAO and holds the
+   DAO's treasury.
+2. A voting power module. This module is responsible for determining
+   the voting power of members. For example, it may be based on how
+   many governance tokens you [have
+   staked](https://github.com/DA0-DA0/dao-contracts/tree/cef33570e41c52b04acd692cdd527c836185fd13/contracts/cw20-staked-balance-voting),
+   or
+   [multisig-style](https://github.com/DA0-DA0/dao-contracts/tree/cef33570e41c52b04acd692cdd527c836185fd13/contracts/cw4-voting)
+   voting weights.
+3. At least one proposal module. Proposal modules handle the lifecycle
+   of proposals. Different modules may support, for example,
+   [single](https://github.com/DA0-DA0/dao-contracts/tree/cef33570e41c52b04acd692cdd527c836185fd13/contracts/cw-proposal-single)
+   or [multiple
+   choice](https://github.com/DA0-DA0/dao-contracts/tree/cef33570e41c52b04acd692cdd527c836185fd13/contracts/cw-proposal-multiple)
+   voting. A DAO may register more than one proposal module to support
+   any number of proposal types. Proposal modules are very powerful
+   and can do [way
+   more](https://github.com/DA0-DA0/dao-contracts/discussions/373)
+   than just manage proposals.
+
+All module types have well defined interfaces. This makes it possible
+for DAOs to implement custom governance systems where they want and
+use DAO DAO's [audited
+modules](https://github.com/oak-security/audit-reports/tree/master/DAO%20DAO)
+elsewhere. For example, Neta DAO uses a [custom proposal
+module](https://github.com/DA0-DA0/dao-contracts/compare/DA0-DA0:cef3357...onewhiskeypls:e460259)
+that allows a smaller subDAO counsel to veto proposals.
+
+Speaking of subDAOs, in addition to those modules a DAO may have an
+admin set. The admin of a DAO may execute messages on the DAO and,
+thus, has complete administrative control of the DAO. This enables DAO
+DAO subDAOs where a parent DAO may spin up and oversee the operations
+of a more lean, task based subDAO.
 
 Here's a high level diagram of how those all fit together:
 
