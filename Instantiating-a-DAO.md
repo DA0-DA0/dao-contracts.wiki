@@ -48,6 +48,12 @@ Once you understand how contract instantiation works you'll just need to make an
 1. [This](https://github.com/DA0-DA0/dao-contracts/blob/main/scripts/deploy_local.sh#L85) section of our `deploy_local.sh` script which instantiates a DAO using `junod`.
 2. The [DAO DAO webpage](https://daodao.zone) will show the JSON message being used to instantiate the DAO on the review page of proposal creation if you press the "Show Instantiate Message" button.
 
+---
+
+🌱 When constructing the instantiate message for modules, the resulting message must be base64 encoded when placed into the `msg` field of the `ModuleInstantiateInfo`. For example, if your instantiate message was `{"foo": 10}` you would set the `msg` field to `eyJmb28iOiAxMH0=` as that is the base64 encoding of the instantiate message.
+
+---
+
 ## Instantiating the DAO via our CosmWasm admin template.
 
 To allow DAOs to [migrate](https://docs.cosmwasm.com/docs/1.0/smart-contracts/migration/) their core contracts we instantiate them via the [`cw-admin-factory`](https://github.com/DA0-DA0/dao-contracts/tree/341844f8f96db6b0a9de1f98d7f00ef382e9c88f/contracts/cw-admin-factory) contract.
