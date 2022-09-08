@@ -14,13 +14,14 @@ By default the Github checkout action actually pulls the head of `main` and not 
 
 If we are overriding the ref like so:
 ```
+    # DO NOT DO THIS
     - uses: actions/checkout@v2
       with:
         ref: ${{ github.event.pull_request.head.sha }}
 ```
 Then we will be allowing forked repositories to run their own unverified code with write level Github API access in this Github Action. 
 
-This is problematic because if the PR is large enough it could be hard to see the improper Github API usage hidden in build scripts or something.
+This is extremely problematic because `pull_request_target` auto runs, EVEN if the contributor is a first time contributor, because it is a part of the main repo and not the fork.
 
 ## It doesn't save cache:
 This `pull_request_target` cache is shared with the base repo, so it could be tainted with arbitrary code. This means we should not save the cache at the end of this workflow. By default, forked repos use their own cache, not the target repo's cache.
