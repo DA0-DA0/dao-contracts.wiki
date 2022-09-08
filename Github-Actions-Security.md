@@ -21,7 +21,7 @@ If we are overriding the ref like so:
 ```
 Then we will be allowing forked repositories to run their own unverified code with write level Github API access in this Github Action. 
 
-This is extremely problematic because `pull_request_target` auto runs, EVEN if the contributor is a first time contributor, because it is a part of the main repo and not the fork. They would be able to pwn us immediately on creating the PR, without waiting for us to "run the actions".
+This is extremely problematic because `pull_request_target` auto runs, [EVEN if the contributor is a first time contributor](https://docs.github.com/en/actions/managing-workflow-runs/approving-workflow-runs-from-public-forks), because it is a part of the main repo and not the fork. They would be able to pwn us immediately on creating the PR, without waiting for us to "run the actions".
 
 ## It doesn't save cache:
 This `pull_request_target` cache is shared with the base repo, so it could be tainted with arbitrary code. This means we should not save the cache at the end of this workflow. By default, forked repos use their own cache, not the target repo's cache.
