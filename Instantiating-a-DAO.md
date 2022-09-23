@@ -1,21 +1,18 @@
 To instantiate a DAO you will need to:
 
-1. Build the contracts.
+1. Build + optimize the contracts.
 2. Upload the contracts to a CosmWasm blockchain.
 3. Craft an instantiate message.
 4. Instantiate the DAO via our CosmWasm admin template.
 
+# Manual Steps
 
 ## Building the contracts.
 
-Install [docker](https://www.docker.com/) and run this from the root of the [dao-contracts](https://github.com/DA0-DA0/dao-contracts) repository:
+Install [docker](https://www.docker.com/) and [just](https://github.com/casey/just#packages) and run this from the root of the [dao-contracts](https://github.com/DA0-DA0/dao-contracts) repository:
 
 ```
-docker run --rm -v "$(pwd)":/code \
-  --mount type=volume,source="$(basename "$(pwd)")_cache",target=/code/target \
-  --mount type=volume,source=registry_cache,target=/usr/local/cargo/registry \
-  --platform linux/amd64 \
-  cosmwasm/workspace-optimizer:0.12.6
+just workspace-optimize
 ```
 
 ## Storing the contracts.
@@ -62,3 +59,13 @@ To allow DAOs to [migrate](https://docs.cosmwasm.com/docs/1.0/smart-contracts/mi
 This contract is reasonably straightforward to use. Just put together your instantiate message, base64 encode it, and send it to the factory contract's [`InstantiateContractWithSelfAdmin`](https://github.com/DA0-DA0/dao-contracts/blob/341844f8f96db6b0a9de1f98d7f00ef382e9c88f/contracts/cw-admin-factory/src/msg.rs#L10-L18) method.
 
 If you'd like to use the ones we use in the DAO DAO frontend it's `juno1a4ups3462sscvdk5ydw3mf56690n6n3cwaju0jllh52cnes4mdhspl5gp6 ` on the Juno testnet and `juno1eeqgsjyqxcscpxwa6ut36py8vfpu6hxrwy62n2vgu8ud72wa9pyqv38q7y` on the Juno mainnet. Otherwise, you can totally store it yourself.
+
+
+# Juno Local Development Steps
+
+Running below will do all of the above but using a new local juno chain for development:
+```
+just bootstrap-dev
+```
+
+[See detailed steps here](https://github.com/DA0-DA0/dao-contracts/blob/main/CONTRIBUTING.md#deploying-in-a-development-environment)
