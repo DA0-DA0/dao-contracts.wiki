@@ -5,7 +5,6 @@ To instantiate a DAO you will need to:
 3. Craft an instantiate message.
 4. Instantiate the DAO via our CosmWasm admin template.
 
-For an automatically updating guide on doing this, see our [`deploy_local.sh`](https://github.com/DA0-DA0/dao-contracts/blob/main/scripts/deploy_local.sh#L38-L43) script.
 
 ## Building the contracts.
 
@@ -44,9 +43,9 @@ Juno is a nice blockchain and has docs [here](https://docs.junonetwork.io/smart-
 
 Explaining how to do this from first principles is far beyond this scope of this wiki page. If you have never instantiated a contract before, I'd recommend starting by walking through [this](https://docs.junonetwork.io/smart-contracts-and-junod-development/tutorial-erc-20) tutorial, then read through the "JSON conversion" section of [these](https://docs.daodao.zone/docs/recipes/executing-smart-contracts#json-conversion) DAO DAO docs.
 
-Once you understand how contract instantiation works you'll just need to make an instantiate message for your DAO. Two useful resources:
-1. [This](https://github.com/DA0-DA0/dao-contracts/blob/main/scripts/deploy_local.sh#L85) section of our `deploy_local.sh` script which instantiates a DAO using `junod`.
-2. The [DAO DAO webpage](https://daodao.zone) will show the JSON message being used to instantiate the DAO on the review page of proposal creation if you press the "Show Instantiate Message" button.
+Once you understand how contract instantiation works you'll just need to make an instantiate message for your DAO. 
+
+The [DAO DAO webpage](https://daodao.zone) will show the JSON message being used to instantiate the DAO on the review page of proposal creation if you press the "Show Instantiate Message" button.
 
 ---
 
