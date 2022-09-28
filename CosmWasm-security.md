@@ -80,11 +80,11 @@ When writing tests, write tests that test functionality, then write more tests t
 
 ## Your attackers have unlimited capital
 
-Juno may not have flash loans yet, but it will or I will [die](https://github.com/ezekiiel/cw-flash-loan) [trying](https://github.com/ezekiiel/wasmswap-contracts/commit/0afb774b76b3bde972fcb19b052fbbaf64ca4e81). Once this happens, we must design our systems as if attackers have unlimited capital for single transaction.
+Juno may not have flash loans yet, but it will or I will [die](https://github.com/ezekiiel/cw-flash-loan) [trying](https://github.com/ezekiiel/wasmswap-contracts/commit/0afb774b76b3bde972fcb19b052fbbaf64ca4e81). Once this happens, we must design our systems as if attackers have unlimited capital for a single transaction.
 
-If you'd like to protect against flash loans, make sure that there is no way that, in a single transaction, tokens could be purchased on an AMM and interact with your system.
+If you'd like to protect against flash loans, make sure that there is no way that, in a single transaction, tokens can be purchased on an AMM and interact with your system.
 
-For example, in DAO DAO there is a one block delay between when tokens are sent to the staking contract and when they are counted towards the staked token balance. This protects against flash loans as there is no way tokens could be purchased and used to vote in one transaction.
+For example, in DAO DAO there is a one block delay between when tokens are sent to the staking contract and when they are counted towards the staked token balance. This protects against flash loans as there is no way tokens can be purchased and used to vote in one transaction.
 
 ## IBC is permissionless
 
