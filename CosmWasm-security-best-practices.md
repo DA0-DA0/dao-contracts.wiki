@@ -69,6 +69,8 @@ For example:
 2. Our proposal deposit system allows anyone to create proposals if a panic occurs during deposit refund logic.
 3. A bridge may allow withdrawals of NFTs if it detects its counterparty on another chain has failed.
 
+When writing tests, write tests that test functionality and then write more that test contract behavior under duress. See [here](https://github.com/public-awesome/ics721/blob/zeke/ics721/e2e/adversarial_test.go) for an example adversarial test suite.
+
 ## This is not all
 
 There is much, much more to cover about IBC security, runtime gas usage, numeric overflows, doing precise financial math with unsigned integers, writing safe Rust code, and avoiding panic which I'll fill in as time permits.
