@@ -15,7 +15,7 @@ Before we get into this, I'd like to provide a prelude about our threat model:
 
 DAO DAO DAOs manage millions of dollars. Every time you commit a line of code to our smart contracts you should feel comfortable wagering that money on it working.
 
-I do not know of an environment more hostile to software than blockchains. From a security perspective they are a hellscape of instant finality, immutable code, and pseudonymity. On top of that, our code is open-source, and all of our APIs are callable by anyone with a private key. Our only saving graces are determinism and atomicity, though even that works against us when contracts lock.
+I do not know of an environment more hostile to software than blockchains. From a security perspective they are a hellscape of instant finality, immutable code, and pseudonymity. On top of that, our code is open-source, and all of our APIs are callable by anyone with a private key. Our only saving graces are determinism and atomicity, though even this works against us when a contract locks.
 
 This is not to say that we can not write safe code. It is to say: we are in a uniquely challenging environment, we must approach our work with the utmost care and diligence.
 
@@ -155,7 +155,7 @@ The methodology for these can be found [here](https://github.com/ezekiiel/clockc
 
 Point is, CosmWasm has really high gas limits. That said, you still need to be careful. 
 
-1. Avoid operations that are `<= O(N)` and can not be paginated. Formally speaking, say gas usage scales linearly with computational complexity, that is to say `gas_used(complexity) = G * complexity`. We then define `L := gas_limit / G` and say that a transaction succeeded if  `complexity(TX) <= L`. For contracts, it is OK for there to exist `N` operations such that `complexity(N) > L` so long as the gas cost of a single arbitrary operation `A` satisfies `complexity(A) <= L`. Less formally, paginate your queries and watch out for `O(N)+`!
+1. Avoid operations that are `> O(1)` and can not be paginated. Formally speaking, say gas usage scales linearly with computational complexity, that is to say `gas_used(complexity) = G * complexity`. We then define `L := gas_limit / G` and say that a transaction succeeded if  `complexity(TX) <= L`. For contracts, it is OK for there to exist `N` operations such that `complexity(N) > L` so long as the gas cost of a single arbitrary operation `A` satisfies `complexity(A) <= L`. Less formally, paginate your queries and watch out for `O(N)+`!
 2. You can store more in state in a single transaction than you can query in a single query. If you have state that you would like to be queried, you must cap it's size or otherwise risk `complexity(A) > L`. [Here's](https://github.com/DA0-DA0/dao-contracts/blob/693a5d6a36ada1505c5a52e8029b1b80ea557393/contracts/cw-proposal-single/src/contract.rs#L199-L219) an example of doing this from our contracts:
 
 ```rust
