@@ -155,7 +155,7 @@ The methodology for these can be found [here](https://github.com/ezekiiel/clockc
 
 Point is, CosmWasm has really high gas limits. That said, you still need to be careful. 
 
-1. Avoid operations that are `> O(1)` and can not be paginated. Formally speaking, say gas usage scales linearly with computational complexity, that is to say `gas_used(complexity) = G * complexity`. We then define `L := gas_limit / G` and say that a transaction succeeded if  `complexity(TX) <= L`. For contracts, it is OK for there to exist `N` operations such that `complexity(N) > L` so long as the gas cost of a single arbitrary operation `A` satisfies `complexity(A) <= L`. Less formally, paginate your queries and watch out for `O(N)+`!
+1. Avoid operations that are `> O(1)` and can not be paginated. Formally speaking, say gas usage scales linearly with computational complexity, that is to say `gas_used(complexity) = G * complexity`. We then define `L := gas_limit / G` and say that a transaction succeeded if  `complexity(TX) <= L`. For contracts, it is OK for there to exist `N` operations such that `complexity(N) > L` so long as the gas cost of a single arbitrary operation `A` satisfies `complexity(A) <= L`. Less formally, paginate your queries and watch out for `> O(1)`!
 2. You can store more in state in a single transaction than you can query in a single query. If you have state that you would like to be queried, you must cap it's size or otherwise risk `complexity(A) > L`. [Here's](https://github.com/DA0-DA0/dao-contracts/blob/693a5d6a36ada1505c5a52e8029b1b80ea557393/contracts/cw-proposal-single/src/contract.rs#L199-L219) an example of doing this from our contracts:
 
 ```rust
