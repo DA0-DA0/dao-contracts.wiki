@@ -41,7 +41,7 @@ pub enum ExecuteMsg {
 ```
 ```rust
 // In the message handler.
-let addr = deps.api.addr_validate(&addr).traspose()?;
+let addr = deps.api.addr_validate(&addr).transpose()?;
 ```
 
 Note the usage of `map` and `transpose` above. Where clarity is not impacted, we prefer standard library functions to custom logic on types. The Rust Standard Library is an extremely well used, security and performance conscious piece of software.
