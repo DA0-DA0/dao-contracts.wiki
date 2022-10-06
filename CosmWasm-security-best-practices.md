@@ -72,7 +72,7 @@ We are fallible. We should build systems that expect modules to fail and can det
 
 For example:
 
-1. Receivers of proposal module hooks are removed of they fail handling a message to stop the parent module from locking.
+1. Receivers of proposal module hooks are removed if they fail handling a message to stop the parent module from locking.
 2. Our proposal deposit system allows anyone to create proposals if an error occurs during deposit refund logic.
 3. A bridge may allow withdrawals of NFTs if it detects its counterparty on another chain has failed.
 
