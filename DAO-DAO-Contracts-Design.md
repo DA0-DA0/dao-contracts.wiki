@@ -29,90 +29,61 @@ Each DAO is composed of at least three modules:
    more](https://github.com/DA0-DA0/dao-contracts/discussions/373)
    than just manage proposals.
 
-All module types have well defined interfaces. This makes it possible
-for DAOs to implement custom governance systems where they want and
-use DAO DAO's [audited
-modules](https://github.com/oak-security/audit-reports/tree/master/DAO%20DAO)
-elsewhere. For example, Neta DAO uses a [custom proposal
-module](https://github.com/DA0-DA0/dao-contracts/compare/DA0-DA0:cef3357...onewhiskeypls:e460259)
-that allows a smaller subDAO counsel to veto proposals.
+In addition, most DAOs will make use of a pre-propose module to enable
+proposal deposits and gating for who may create a proposal.
 
-Speaking of subDAOs, in addition to those modules a DAO may have an
-admin set. The admin of a DAO may execute messages on the DAO and,
-thus, has complete administrative control of the DAO. This enables DAO
-DAO subDAOs where a parent DAO may spin up and oversee the operations
-of a more lean, task based subDAO.
+Modules are defined by their interface, not by their
+implementation. This enables DAOs to implement custom modules to
+support their governance requirements. For example, For example, NETA
+DAO uses a [custom proposal
+module](https://github.com/DA0-DA0/dao-contracts/compare/DA0-DA0:cef3357...onewhiskeypls:e460259),
+and [Wynd DAO](https://www.wynddao.com/) uses a custom voting module
+and staking system.
 
-Here's a high level diagram of how those all fit together:
+Here is a high level diagram of how these modules fit together to form
+a DAO:
 
-```
-                                                +--------------+
-                                                |              |
-                                              /-+  proposal    |
-   +------------+       +-------------+  /----  |              |
-   |            |       |             +--       +--------------+
-   |  voting    +-------+  core       |
-   |            |       |             +--       +--------------+
-   |            |       |             |  \----  |              |
-   +------------+       +---/---------+       \-+ proposal     |
-                           /                    |              |
-                          /                     +--------------+
-                         /
-                   +----/------+
-                   |           |
-                   |  item     |
-                   |           |
-                   +-----------+
-```
+![](https://bafkreiaj6v4hpooimvfbzp7xizgng2cnd3fpmz3t7np2ktzn5d6mzxjcyq.ipfs.nftstorage.link)
 
-## The core contract
+## The core module
 
-```
-     (2) validate is registered proposal contract
-     +-----------------+
-     |                 |
-     |                 |  (1) execute message hook
-     |    core         | <------------
-     |                 |
-     |                 |
-     +-----------------+
-             |
-             | (3) execute the message
-             v
-```
+![](https://bafkreid3yk233kjwbr2cchidk2ohm5lay4ni5p5jztk43vqgt3qclljvt4.ipfs.nftstorage.link)
 
-The core contract executes messages on behalf of the proposal
-modules. To do this it has an `ExecuteProposalHook { msgs }`
+The core module executes messages on behalf of the proposal
+modules. To this end it exposes a `ExecuteProposalHook { msgs }`
 method. This method may only be called by proposal modules that have
-been registered with the core contract. Controller modules may
-call this method when they have messages they would like to see
-executed. For example, this may occur when a proposal module has
-passed a proposal.
+been registered with the core contract. For example, this may occur
+when a proposal module has passed a proposal and would like to execute
+it.
 
-The core contract may also route queries between proposal modules and
+The core module may also route queries between proposal modules and
 its voting module about voting power. To this end it implements the
 same interface for queries that voting modules must implement.
 Specifically, it implements a `VotingPowerAtHeight { addr, height }`
 and `TotalPowerAtHeight { height }` query. These queries will be
-proxied to the core module's voting module and that response returned.
+proxied to the core module's voting module and that response
+returned. This allows proposal modules to make voting power queries
+without needing any information about the current voting
+configuration.
 
 At all times the core contract must have one voting module associated
 with it and at least one proposal module associated with it.
 
-The core contract may add and remove these modules at will by
-calling the `UpdateVotingModule` and `UpdateGovernanceModules` methods
-on itself. In practice this occurs by proposal modules sending a
-execute hook that will cause the core contract to call that method
-on itself.
+The core contract may add and remove proposal and voting modules at
+will by calling the `UpdateVotingModule` and `UpdateProposalModules`
+methods on itself.
 
 ### subDAOs
+
+![](https://bafkreicuymglyoq6pam2bpgpsatitvfy426tryqjx4dryhlbiojhwvujpy.ipfs.nftstorage.link)
 
 To better support subDAOs the core contract may also be instantiated
 with an admin. This admin has the ability to execute messages on the
 core module outside of the regular governance flow. The current admin
-may also nominate new admins or remove themselves. Having this admin
-functionality allows parent DAOs to exercise some control over
-subDAOs.
+may also nominate a new admin or remove themselves. If no admin is
+set, the core module is considered its own admin and may nominate new
+admins itself. This admin functionality makes subDAOs accountable to
+their parent DAO.
 
 The process for assigning a new admin has two steps:
 
@@ -125,9 +96,7 @@ withdraw their nomination by executing a `WithdrawAdminNomination`
 message. In order to nominate a new admin any outstanding nomination
 must be withdrawn.
 
-The admin is not able to execute messages on a paused subDAO.  Future
-versions of the core contract may support this. Please let us know if
-you have a use case for this.
+The admin is not able to execute messages on a paused subDAO.
 
 ## Items
 
@@ -151,56 +120,38 @@ The core contract may add and remove these items by calling the
 by proposal modules sending a execute hook that will cause the
 core contract to call that method on itself.
 
-## The voting contract
+## The voting module
 
-```
-      +------------------+
-      |                  |
-      |                  |   voting power queries
-      |                  | <------------
-      |   voting         |
-      |   (voting power  |
-      |    management)   |
-      |                  |
-      |                  |
-      +------------------+
-```
+![](https://bafkreif7xjzhwggaivsvjxpcodcf4pdsqvky7j3czgpcp3ud6esh2xnsn4.ipfs.nftstorage.link)
 
-The voting contract manages the voting power of governance
-members. For example, for a multisig style voting system this contract
-may allow the DAO to add and remove members and manage that member
-list. For a staking style voting system this module may allow
-addresses to stake tokens and report information about the number of
-tokens that they have staked.
+Voting modules are responsible for tracking the voting power of DAO
+members as a function of block height. They implement a
+`VotingPowerAtHeight` and `TotalPowerAtHeight` query which other
+modules may use to determine the weight of an addresses' vote on a
+proposal. For voting modules that do voting based on a token the
+module may also implement a `TokenContract` query which will return
+the address of the token being used.
 
-Voting contracts must implement a `VotingPowerAtHeight` and
-`TotalPowerAtHeight` query which controller modules will use to
-determine the weight of an addresses vote on a proposal. For voting
-modules that do voting based on a token they must also implement a
-`TokenContract` query which will return the address of the token being
-used. Proposal modules that support proposal deposits may query this
-information to determine what token to accept for deposits.
+Voting modules have an intentionally minimal interface. In practice,
+they are typically backed by aother contract which provides
+weights. For example, for token based DAOs voting power is determined
+by number of staked tokens. The voting power module then translates
+queries about staked balances into voting powers.
 
-In practice, there are no hard requirements on what queries that a
-core module actually implements as sufficiently custom proposal
-modules may query the module directly and may only be compatible with
-specific voting systems.
+Here's an overview of how the pieces come together for staked balances
+based voting power:
+
+![](https://bafkreieei2bqklb67fcvxrqegvh66bgsxe7hoa6thyns7lp6g3zmzu67ui.ipfs.nftstorage.link)
+
+And here's an example voting power query against that configuration:
+
+![](https://bafkreiex5qeshhbjwg6koecchiz5nnmubnjpickfkku6xiwfljwdophqhi.ipfs.nftstorage.link)
 
 ## Proposal modules
 
-```
- +----------------+                    +--------------+
- | core           |   execution hooks  | proposal     |
- |                | <------------------|              |
- |                |                    |              |
- |                |                    |              |
- +----------------+                    +--------------+
-                                               ^
-                                               | proposal information
-                                               |
-```
+![](https://bafkreihor5zrrlegyrcv5btkum7mahg2lmoxeq2ks32lm2tpw2kfsswpcu.ipfs.nftstorage.link)
 
-Proposal contracts are extremely flexible and don't have any
+Proposal modules are extremely flexible and don't have any
 particular interface they must implement. They only need to be aware
 of how to execute the proposal hook on the core contract.
 
@@ -210,12 +161,29 @@ ranked choice voting, multiple choice voting, or quadratic voting. In
 practice, this is not enforced and a core contract may register any
 proposal contract it would like.
 
-`cw-proposal-single` is the standard proposal contract and allows for
+`cwd-proposal-single` is the standard proposal contract and allows for
 single choice (yes or no) voting. Proposal contracts can manage
 multiple proposals so a new one is not created for each proposal. In
-the case of `cw-proposal-single` the contract implements a variety of
+the case of `cwd-proposal-single` the contract implements a variety of
 queries to help the frontend display proposal information. Future
 proposal module authors may consider implementing a similar interface.
+
+## Pre-propose modules
+
+![](https://bafkreiddvqn5rm2tzjfvvkrw3yzzhjlmuj3ni6mlot4ukfq2nhuybt5quq.ipfs.nftstorage.link)
+
+Pre-propose modules are an extension of proposal modules that enable
+pre-flight checks for proposal creation. For example, a pre-propose
+module may:
+
+- require a proposal deposit is paid before proposal creation;
+- only allow DAO members to create proposals;
+- or, require a non-refundable payment of native tokens to create a
+  proposal.
+
+The above functionality is supported by the `cwd-pre-propose-base`
+package and pre-propose module authors may use that to write
+pre-propose modules for their proposal modules.
 
 ## Frontend integration
 
