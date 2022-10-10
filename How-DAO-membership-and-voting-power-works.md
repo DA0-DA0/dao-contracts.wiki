@@ -28,7 +28,7 @@ we require that tokens are staked with the DAO.
 
 In order to get voting power in a DAO DAO DAO, governance tokens need
 to be staked. This staking is handled by our [staking
-contract](https://github.com/DA0-DA0/dao-contracts/tree/main/contracts/stake-cw20).
+contract](https://github.com/DA0-DA0/dao-contracts/tree/main/contracts/cw20-stake).
 
 To stake tokens, an owner of a DAO's governance tokens sends those
 tokens to the DAO's staking contract. The staking contract then makes
