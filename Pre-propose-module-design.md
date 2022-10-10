@@ -42,6 +42,12 @@ causes a panic or otherwise failed transaction in a pre-propose
 module ought not to lock the DAO or prevent proposals from being
 created.
 
+Generally speaking, this eviction should be done by dispatching hooks
+as submessages that reply if they error, and then evicting the
+problematic hook receiver in the reply method.
+
+![](https://bafkreihslvb5vssbewp3tsfqvj2jpqydfu4kmynverpxgjxx3r336hqmrq.ipfs.nftstorage.link)
+
 `cwd-pre-propose-base` implements withdrawal functionality so that, in
 the event of a failure, the DAO may withdraw deposits in the module
 and return them to their intended recipients.
