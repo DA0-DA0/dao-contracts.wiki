@@ -37,7 +37,7 @@ pub enum PreProposeHooks {
 If a pre-propose module ever fails to process one of the above hooks,
 the associated proposal module ought to evict the pre-propose module
 and allow anyone to create a proposal. This means that pre-propose
-modules, for the most part, fail closed. Meaning that a bug that
+modules, for the most part, fail open. Meaning that a bug that
 causes a panic or otherwise failed transaction in a pre-propose
 module ought not to lock the DAO or prevent proposals from being
 created.
