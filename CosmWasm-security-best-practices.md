@@ -28,7 +28,7 @@ CosmWasm's `Addr` type is not validated during deserialization. This means that 
 ```
 ```rust
 pub enum ExecuteMsg {
-    SetAddress { addr: Addr }
+    SetAddress { addr: Option<Addr> }
 }
 ```
 
@@ -36,12 +36,14 @@ To avoid unvalidated addresses in state, the `String` type should be used and th
 
 ```rust
 pub enum ExecuteMsg {
-    SetAddress { addr: String }
+    SetAddress { addr: Option<String> }
 }
 ```
 ```rust
-// In the message handler.
-let addr = deps.api.addr_validate(&addr).transpose()?;
+    let addr = msg
+        .addr
+        .map(|human| deps.api.addr_validate(&human))
+        .transpose()?
 ```
 
 Note the usage of `map` and `transpose` above. Where clarity is not impacted, we prefer standard library functions to custom logic on types. The Rust Standard Library is an extremely well used, security and performance conscious piece of software.
