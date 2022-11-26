@@ -25,10 +25,6 @@ completion and creation. Those messages ought to take the form:
 ```rust
 pub enum PreProposeHooks {
     ProposalCreatedHook { proposal_id: u64, proposer: String },
-    ProposalCompletedHook {
-        proposal_id: u64,
-        new_status: Status,
-    },
 }
 ```
 
