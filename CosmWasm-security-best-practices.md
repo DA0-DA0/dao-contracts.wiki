@@ -126,20 +126,54 @@ CosmWasm contracts can create infinite loops over IBC by calling back into thems
 
 If you are not a maniac and disable it, your CosmWasm contract will panic if an integer overflow or divide by zero occurs. This makes overflows an excellent way to lock a contract. Watch out for math.
 
-To mitigate these risks, make use of CosmWasm's `Uint256` and `Uint512` types. Use methods like `full_mul` to do math that will not overflow, and then write "proofs" as to why you can reduce the value to a `Uint128` at the end of the operation. For example, from [our contracts](https://github.com/DA0-DA0/dao-contracts/blob/693a5d6a36ada1505c5a52e8029b1b80ea557393/contracts/cw20-stake-external-rewards/src/contract.rs#L315-L324):
+To mitigate these risks, make use of CosmWasm's `Uint256` and `Uint512` types. Use methods like `full_mul` to do math that will not overflow, and then write "proofs" as to why you can reduce the value to a `Uint128` at the end of the operation. For example, here is a method from our contracts that does math:
 
 ```rust
-        // It is impossible for this to overflow as total rewards can never exceed max value of
-        // Uint128 as total tokens in existence cannot exceed Uint128
-        let numerator = reward_config
-            .reward_rate
-            .full_mul(Uint128::from(
-                last_time_reward_applicable - last_update_block,
-            ))
-            .checked_mul(scale_factor())?;
-        let denominator = Uint256::from(total_staked);
-        numerator.checked_div(denominator)?
+/// Computes the number of tokens to return to an address when
+/// claiming.
+///
+/// # Arguments
+///
+/// * `staked_total` - The number of tokens that have been staked.
+/// * `balance` - The number of tokens the contract has (staked_total + rewards).
+/// * `ask` - The number of tokens being claimed.
+///
+/// # Invariants
+///
+/// These must be checked by the caller. If checked, this function is
+/// guarenteed not to panic.
+///
+/// 1. staked_total != 0.
+/// 2. ask + balance <= 2^128
+/// 3. ask <= staked_total
+///
+/// For information on the panic conditions for math, see:
+/// <https://rust-lang.github.io/rfcs/0560-integer-overflow.html>
+pub(crate) fn amount_to_claim(staked_total: Uint128, balance: Uint128, ask: Uint128) -> Uint128 {
+    // we know that:
+    //
+    // 1. cw20's max supply is 2^128
+    // 2. balance := staked_total + rewards
+    //
+    // for non-malicious inputs:
+    //
+    // 3. 1 => ask + balance <= 2^128
+    // 4. ask <= staked_total
+    // 5. staked_total != 0
+    // 6. 4 => ask / staked_total <= 1
+    // 7. 3 => balance <= 2^128
+    // 8. 6 + 7 => ask / staked_total * balance <= 2^128
+    //
+    // which, as addition and division are communative, proves that
+    // ask * balance / staked_total will fit into a 128 bit integer.
+    ask.full_mul(balance)
+        .div(Uint256::from(staked_total))
+        .try_into()
+        .unwrap()
+}
 ```
+
+If you're writing math this is the level of attention to detail required.
 
 ## Gas
 
