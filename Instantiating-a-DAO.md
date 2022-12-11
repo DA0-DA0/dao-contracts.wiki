@@ -24,12 +24,12 @@ Take a moment to consider what configuration you'd like your DAO to have and the
 
 The titles on the boxes there correspond to the contracts that make up those configurations. So, if you'd like one of those configurations exactly (but why would you, you're reading the advanced instantiation docs), you can store those contracts. Otherwise, you'll want to think about the configuration you want and swap out the needed parts.
 
-For example, if you wanted native token staking you'd want to replace `cw20-staked-balances-voting` with `cw-native-staked-balance-voting` in the token based DAO diagram.
+For example, if you wanted native token staking you'd want to replace `dao-voting-cw20-staked` with `dao-voting-native-staked` in the token based DAO diagram.
 
 To store the contracts you'll end up running something that looks like this:
 
 ```
-junod tx wasm store artifacts/cw_native_staked_balance_voting.wasm  --from ekez --fees 1200000ujunox --gas auto --gas-adjustment 2
+junod tx wasm store artifacts/dao_voting_native_staked.wasm  --from ekez --fees 1200000ujunox --gas auto --gas-adjustment 2
 ```
 
 Consult the documentation of whatever blockchain you're using on the precise details.
