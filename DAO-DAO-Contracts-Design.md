@@ -34,7 +34,7 @@ proposal deposits and gating for who may create a proposal.
 
 Modules are defined by their interface, not by their
 implementation. This enables DAOs to implement custom modules to
-support their governance requirements. For example, For example, NETA
+support their governance requirements. For example, NETA
 DAO uses a [custom proposal
 module](https://github.com/DA0-DA0/dao-contracts/compare/DA0-DA0:cef3357...onewhiskeypls:e460259),
 and [Wynd DAO](https://www.wynddao.com/) uses a custom voting module
