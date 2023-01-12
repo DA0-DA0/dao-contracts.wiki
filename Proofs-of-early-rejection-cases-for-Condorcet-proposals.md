@@ -1,21 +1,21 @@
 ## **Definitions**: 
 
-A Condorcet matrix M that represents a set of ranked choices of N given choices is an NxN matrix, where the value of a cell [m][n] = (the number of times m has been ranked over n) - (the number of times n has been ranked over m).
+* A Condorcet matrix M that represents a set of ranked choices of N given choices is an NxN matrix, where the value of a cell [m][n] = (the number of times m has been ranked over n) - (the number of times n has been ranked over m).
 
-A Condorcet Winner is the candidate, given a set of ranked choices of candidates, that would beat every other candidate in a head-to-head race. That means that given a pairwise comparison of every candidate to every other candidate, the candidate that is preferred in the majority of cases to each of the others is the Condorcet winner.
+* A Condorcet Winner is the candidate, given a set of ranked choices of candidates, that would beat every other candidate in a head-to-head race. That means that given a pairwise comparison of every candidate to every other candidate, the candidate that is preferred in the majority of cases to each of the others is the Condorcet winner.
 
-A Condorcet winner in a Condorcet Matrix will therefore be the column C in M that has a positive value in every cell except for the cell which corresponds to itself.
+* A Condorcet winner in a Condorcet Matrix will therefore be the column C in M that has a positive value in every cell except for the cell which corresponds to itself.
 
-A Condorcet paradox (or a Condorcet cycle) is a situation wherein no candidate is majority-preferred to every other candidate in a pairwise comparison. In the Condorcet Matrix, this would appear as a matrix with no rows or columns that have all positive values.
+* A Condorcet paradox (or a Condorcet cycle) is a situation wherein no candidate is majority-preferred to every other candidate in a pairwise comparison. In the Condorcet Matrix, this would appear as a matrix with no rows or columns that have all positive values.
 
-For a column col, let **distance_from_positivity**(col) = sum(1 + abs(v) for v in col if v <= 0).
+* For a column col, let **distance_from_positivity**(col) = sum(1 + abs(v) for v in col if v <= 0).
 Let min_distance_from_positivity = min(distance_from_positivity(col) for col in M), and let MIN_COL be the column for which distance_from_positivity(MIN_COL) = min_distance_from_positivity. 
 
-For a column col, let **max_negative_magnitude**(col) = max(abs(v) for v in col if v <= 0)).
+* For a column col, let **max_negative_magnitude**(col) = max(abs(v) for v in col if v <= 0)).
 
-Let **power_outstanding** be the remaining voting power to be cast. Every unit of voting power corresponds to one ballot.
+* Let **power_outstanding** be the remaining voting power to be cast. Every unit of voting power corresponds to one ballot.
 
-When a vote is cast with voting power V, and its highest ranked choice is m, then V is added to every cell for the column of m excluding the cell for m itself. This is because for each of the N-1 choices besides m, there are now V more times that m has been ranked over that choice. Therefore, V*(N-1) is added in total to m's column.
+* When a vote is cast with voting power V, and its highest ranked choice is m, then V is added to every cell for the column of m excluding the cell for m itself. This is because for each of the N-1 choices besides m, there are now V more times that m has been ranked over that choice. Therefore, V*(N-1) is added in total to m's column.
 
 It helps to visualize the following Condorcet Paradox when thinking through these proofs: 
 
@@ -41,14 +41,15 @@ Condorcet matrix:
 
 
 ```
-Claim A: A proposal will always be rejected if min_distance_from_positivity > power_outstanding * (N-1).
+Claim A: In a matrix with a Condorcet Paradox, there will be no Condorcet Winner found if min_distance_from_positivity > power_outstanding * (N-1).
 
-Claim B: A proposal will always be rejected if for every column col such that distance_from_positivity(col) <= power_outstanding * (N-1), max_negative_magnitude(col) >= power_outstanding.
+Claim B: In a matrix with a Condorcet Paradox, there will be no Condorcet Winner found if for every column col such that distance_from_positivity(col) <= power_outstanding * (N-1), max_negative_magnitude(col) >= power_outstanding.
 ```
 
 ### **Proof of claim A:** 
 
-Our premise is that there is a matrix M such that min_distance_from_positivity > power_outstanding * (N-1).  
+```
+Our premise is that there is a matrix in a Condorcet Paradox M such that min_distance_from_positivity > power_outstanding * (N-1).  
 
 Assume that there is a way that you can create a Condorcet Winner in matrix M using the remaining voting power.
 
@@ -63,11 +64,12 @@ min_distance_from_positivity must be <= X by definition, so min_distance_from_po
 But this contradicts our premise that min_distance_from_positivity > power_outstanding * (N-1).
 
 Therefore, if min_distance_from_positivity > power_outstanding * (N-1), then there can be no possible Condorcet Winner in M.
-
+```
 
 ### **Proof of claim B:** 
 
-Our premise is that there is a matrix M such that for every column col such that distance_from_positivity(col) <= power_outstanding * (N-1), max_negative_magnitude(col) >= power_outstanding. 
+```
+Our premise is that there is a matrix in a Condorcet Paradox M such that for every column col such that distance_from_positivity(col) <= power_outstanding * (N-1), max_negative_magnitude(col) >= power_outstanding. 
 
 Let C be a column in M such that distance_from_positivity(C) <= power_outstanding * (N-1) and max_negative_magnitude(C) >= power_outstanding.
 
@@ -84,3 +86,4 @@ So this means power_outstanding >= p > Y.
 But this contradicts our premise that for every column col such that distance_from_positivity(col) <= power_outstanding * (N-1), max_negative_magnitude(col) >= power_outstanding.
 
 Therefore, if for every column col such that distance_from_positivity(col) <= power_outstanding * (N-1), max_negative_magnitude(col) >= power_outstanding, then there can be no possible Condorcet Winner in M.
+```
