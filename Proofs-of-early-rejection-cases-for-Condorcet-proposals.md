@@ -41,9 +41,9 @@ Condorcet matrix:
 
 
 ```
-Claim A: A proposal will always be rejected if there is a Condorcet Paradox and min_distance_from_positivity > power_outstanding * (N-1).
+Claim A: A proposal will always be rejected if min_distance_from_positivity > power_outstanding * (N-1).
 
-Claim B: A proposal will always be rejected if there is a Condorcet Paradox and for every column col such that distance_from_positivity(col) <= power_outstanding * (N-1), max_negative_magnitude(col) >= power_outstanding.
+Claim B: A proposal will always be rejected if for every column col such that distance_from_positivity(col) <= power_outstanding * (N-1), max_negative_magnitude(col) >= power_outstanding.
 ```
 
 ### **Proof of claim A:** 
@@ -66,27 +66,6 @@ Therefore, if min_distance_from_positivity > power_outstanding * (N-1), then the
 
 
 ### **Proof of claim B:** 
-
-Our premise is that there is a matrix M such that for every column col such that distance_from_positivity(col) <= power_outstanding * (N-1), max_negative_magnitude(col) >= power_outstanding. 
-
-Assume that there is a way that you can create a Condorcet Winner in matrix M using the remaining voting power. 
-
-Let this Condorcet Winner be W, and its corresponding column in M be C, and let C' be C's state after it becomes the Condorcet Winner.
-
-Let Y = max_negative_magnitude(C), and z be the corresponding cell for which C[z] = Y.
-
-Let p = C'[z] - C[z]. p must be > Y since C'[z] must be positive by the definition of Condorcet Winner.
-
-p must be <= power_outstanding, since the most that C[z] could have been increased by is power_outstanding.
-
-So this means power_outstanding >= p > Y.
-
-But this contradicts our premise that for every column col such that distance_from_positivity(col) <= power_outstanding * (N-1), max_negative_magnitude(col) >= power_outstanding.
-
-Therefore, if for every column col such that distance_from_positivity(col) <= power_outstanding * (N-1), max_negative_magnitude(col) >= power_outstanding, then there can be no possible Condorcet Winner in M.
-
-
-### **Proof of claim B: try 2** 
 
 Our premise is that there is a matrix M such that for every column col such that distance_from_positivity(col) <= power_outstanding * (N-1), max_negative_magnitude(col) >= power_outstanding. 
 
