@@ -1,7 +1,3 @@
-Here I walk through how CosmWasm's [SnapshotMap](https://docs.rs/cw-storage-plus/latest/cw_storage_plus/struct.SnapshotMap.html) works.
-
----
-
 We would like to create a map such that $map[(height, key)]$ stores the value of $key$ at $height$. Let's call this idealized map $values$.
 
 CosmWasm's SnapshotMap is implemented as two maps. The first is called $primary$ and stores all current values.
@@ -34,3 +30,5 @@ load(h, k) := \begin{cases}
 $$
 
 Locating a key that satisfies the requirement for the first branch of $load$ is gas-efficient as in CosmWasm the underlying store supports [searching by prefix](https://github.com/CosmWasm/cw-storage-plus/blob/a45379ea5c30798f47f1102c2bfcd05c7fed288f/src/snapshot/mod.rs#L147-L152).
+
+This is how CosmWasm's [SnapshotMap](https://docs.rs/cw-storage-plus/latest/cw_storage_plus/struct.SnapshotMap.html) works.
