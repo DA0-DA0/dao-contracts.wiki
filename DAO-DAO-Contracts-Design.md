@@ -1,7 +1,4 @@
-# DAO DAO Contracts Design
-
-The DAO DAO contracts are governance Lego blocks. They are designed to
-be pluggable and upgradable. This enables highly customizable
+The DAO DAO contracts are governance Lego blocks. This enables highly customizable
 governance configurations that are upgradable in the face of
 vulnerabilities or bugs.
 
