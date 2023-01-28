@@ -10,15 +10,15 @@ Staking rewards alone do not make a high value token.
 
 There are three smart contracts which coordinate rewards and staking.
 
-1. [`stake-cw20`](https://github.com/DA0-DA0/dao-contracts/tree/main/contracts/staking/cw20-stake) - The smart contract that holds staked governance tokens and updates staked balances.
-2. [`stake-cw20-rewards-distributor`](https://github.com/DA0-DA0/dao-contracts/tree/main/contracts/staking/cw20-stake-reward-distributor) - A contract for distributing rewards in terms of the token being staked to stakers in a `stake-cw20` contract.
-3. [`stake-cw20-external-rewards`](https://github.com/DA0-DA0/dao-contracts/tree/main/contracts/staking/cw20-stake-external-rewards) - A contract for distributing rewards denominated in a token different from the one being staked.
+1. [`stake-cw20`](https://github.com/DA0-DA0/dao-contracts/tree/main/contracts/staking/cw20-stake) - The smart contract that holds staked governance tokens and updates staked balances. `stake-cw20` contract is instantiated during a token-based DAO creation.
+2. [`stake-cw20-rewards-distributor`](https://github.com/DA0-DA0/dao-contracts/tree/main/contracts/staking/cw20-stake-reward-distributor) - A contract for distributing the native governance token as staking rewards. Requires interaction with `stake-cw20`.
+3. [`stake-cw20-external-rewards`](https://github.com/DA0-DA0/dao-contracts/tree/main/contracts/staking/cw20-stake-external-rewards) - A contract for distributing any non governance token as staking rewards. Requires interaction with `stake-cw20`.
 
-Depending on the token you are distributing staking rewards in terms of, you'll select a different pair of these contracts.
+Depending on how you'd like to configure your DAO, you can instantiate `stake-cw20-rewards-distributor` contract or `stake-cw20-external-rewards` contract or both.
 
-For example, if you are distributing staking rewards in terms of $JUNO and have a governance token called $ONUJ you'll use `stake-cw20` in conjunction with `stake-cw20-external-rewards`. If you instead wanted to distribute rewards in terms of $ONUJ you'd use `stake-cw20` with `stake-cw20-rewards-distributor`.
+For example, if you are distributing $JUNO as staking rewards and have a governance token called $ONUJ you'll instantiate `stake-cw20-external-rewards` contract. If you wanted to distribute $ONUJ as staking rewards you'll instantiate `stake-cw20-rewards-distributor` contract.  If you instead want to distribute both $JUNO and $ONUJ as staking rewards, you'll instantiate both `stake-cw20-external-rewards` and `stake-cw20-rewards-distributor`
 
-### Staking rewards in terms of the governance token
+### Governance token as staking rewards
 
 When you stake tokens in `stake-cw20`, you get a percentage ownership of all of the tokens in that contract. When rewards are added your percentage ownership stays the same, but the absolute number of tokens available to you increases.
 
@@ -41,7 +41,7 @@ The reward rate in the distributor contract is set by the `reward_rate` field in
 
 This contract is not supported by the DAO DAO UI, though as staked balances are auto-compounding if a rewards contract is present DAO members will see their staked token balances increase over time in the UI.
 
-### Staking rewards in terms of a different token
+### External (non-governance) token as staking rewards
 
 To provide staking rewards to stakers in a `stake-cw20` contract in terms of a token that is different from the one being staked, we turn to [`stake-cw20-external-rewards`](https://github.com/DA0-DA0/dao-contracts/tree/main/contracts/staking/cw20-stake-external-rewards).
 
