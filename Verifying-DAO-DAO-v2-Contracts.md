@@ -220,7 +220,8 @@ instantiates a
 [cw4_voting](https://github.com/DA0-DA0/dao-contracts/tree/e531c760a5d057329afd98d62567aaa4dca2c96f/contracts/cw4-voting)
 voting power module.
 
-### Verifying the code IDs
+### Verifying the Code IDs
+Our [releases page](https://github.com/DA0-DA0/dao-contracts/releases) contains a list of all DAO DAO releases as well as Code IDs on Juno mainnet.
 
 Next, we'll want to verify that the code ID fields in the instantiate
 message are what we expect. In _all_ cases (at the time of writing)
@@ -243,6 +244,10 @@ To verify that a code ID matches:
 
    ```
    git clone https://github.com/DA0-DA0/dao-contracts.git
+   ```
+   To check out a particular release or tag that contains your Code ID of interest:
+   ```
+   get checkout <version-tag>
    ```
 
    To build, [install docker](https://docs.docker.com/get-docker/),
