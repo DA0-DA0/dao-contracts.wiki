@@ -139,7 +139,7 @@ module. In this case it looks like this:
 
 Here is a description of the fields:
 
-- `allow_revoting` - If this is set to true members will be allowed to
+- `allow_revoting` - If this is set to true, members will be allowed to
   change their votes on proposals. If revoting is enabled it will slow
   down DAO governance as proposals will not be allowed to close early.
 - `max_voting_period` - This is the amount of time (in seconds) that
