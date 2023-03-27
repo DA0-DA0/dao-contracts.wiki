@@ -20,8 +20,7 @@ just workspace-optimize
 Take a moment to consider what configuration you'd like your DAO to have and then store the appropriate contracts. Two popular DAO configurations look like this:
 
 1. Token based DAO with cw20 token staking. ![image](https://user-images.githubusercontent.com/30676292/182299299-3bba2ed7-b453-4ead-a829-3543d79adcba.png)
-2. Non-token based DAO with multisig style membership. ![image](https://user-images.githubusercontent.com/30676292/182299359-80a044e3-bd83-420b-bcbe-6eea57d37b4c.png)
-
+2. Non-token based DAO with multisig style membership. ![image](https://user-images.githubusercontent.com/30676292/228011156-068d1005-ee56-4267-8401-f002bdacc7e6.png)
 The titles on the boxes there correspond to the contracts that make up those configurations. So, if you'd like one of those configurations exactly (but why would you, you're reading the advanced instantiation docs), you can store those contracts. Otherwise, you'll want to think about the configuration you want and swap out the needed parts.
 
 For example, if you wanted native token staking you'd want to replace `dao-voting-cw20-staked` with `dao-voting-native-staked` in the token based DAO diagram.
