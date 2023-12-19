@@ -54,7 +54,7 @@ Consider the following scenario. A whale has 3% of all a network's tokens, where
 
 In a PoS system, that gives the whale three times the say over the network's governance.
 
-In a CC system, that gives the whale three times the say over who is in the Congress; but any member of the Congress still has an equal say. The whale has an upper hand in getting themselves elected to the congress, or can manipulate members of the Congress through indirect means such as bribery, but does gain any more *direct* say over how governance works.
+In a CC system, that gives the whale three times the say over who is in the Congress; but any member of the Congress still has an equal say. The whale has an upper hand in getting themselves elected to the congress, or can manipulate members of the Congress through indirect means such as bribery, but does not gain any more *direct* say over how governance works.
 
 ### Removing incentives to increase share
 
@@ -64,13 +64,13 @@ In a CC system, there is no way for a Congress member to increase their voting s
 
 ### Decreased Nakamoto coefficients?
 
-Finally, I submit that CC systems would have overall lower Nakamoto coefficients than PoS networks overall. Through a casual search through validator sets on Mintscan, PoS networks tend to have relatively high Nakamoto coefficients: the top ten validators control 33% of the supply *at least*. In a CC model, *any* Congress larger than 30 validators would have have a higher Nakamoto coefficient---at least at the consensus layer!
+Finally, I submit that CC systems would have overall higher Nakamoto coefficients than PoS networks overall. Through a casual search through validator sets on Mintscan, PoS networks tend to have relatively low Nakamoto coefficients: the top ten validators control 33% of the supply *at least*. In a CC model, *any* Congress larger than 30 validators would have have a higher Nakamoto coefficient---at least at the consensus layer!
 
 ### Mesh security ready
 In a world of mesh security, CC chains with smaller validator sets *could* secure each other by sharing governance tokens in the parent DAO across IBC. That would allow cross-chain governance of other chain's congresses.
 
 # Implementing Congressional Consensus
 
-Traditionally, we have assumed that DAO DAO replacing of x/gov would allow "PoS but better." In reality, a DAO DAO x/gov replacement could provide more secure, representative, and flexible chain governance. Two general approaches to experimentation come to mind:
+Traditionally, we have assumed that DAO DAO replacing x/gov would allow "PoS but better." In reality, a DAO DAO x/gov replacement could provide more secure, representative, and flexible chain governance. Two general approaches to experimentation come to mind:
 
 We might try this out by attempting an x/gov replacement on a Cosmos SDK chain, then creating a CC x/staking replacement in CosmWasm. 
