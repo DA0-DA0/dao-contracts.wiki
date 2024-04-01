@@ -8,10 +8,10 @@ The following chains work normally with the default contracts:
 - Oraichain
 - Terra
 
-## Kujira
-
-Kujira uses a fork of x/tokenfactory with different type URLs from most other chains. Most chains use Osmosis's x/tokenfactory module. To build for Kujira, `cw_tokenfactory_issuer` and `dao_voting_token_staked` must be built with the `kujira_tokenfactory` flag enabled.
-
 ## Neutron
 
 Neutron does not support staking, so `cw_vesting` must be built with the `staking` flag disabled.
+
+## Kujira
+
+Kujira uses a fork of x/tokenfactory with different type URLs from most other chains. Most chains use Osmosis's x/tokenfactory module. To build for Kujira, `cw_tokenfactory_issuer` and `dao_voting_token_staked` must be built with the `kujira_tokenfactory` flag enabled.
