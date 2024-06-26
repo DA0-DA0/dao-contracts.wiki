@@ -243,6 +243,20 @@ DaoVotingTokenStaked: 367
 
 ### Message generation
 
+The config is as follows:
+- 1% of tokens must be staked before the DAO is active (can create proposals)
+- Existing token (`DENOM`) used as the governance token (staked voting power)
+- 2 week unstaking period for staked voting power/tokens
+- No proposal deposit
+- Only members can submit proposals
+- No revoting
+- Proposals close on execution failure
+- 1 week voting period (unless an outcome is guaranteed sooner)
+- No minimum voting period (proposals pass/reject once outcome is guaranteed)
+- Only members can execute passed proposals
+- Majority passing threshold
+- 20% quorum
+
 #### Voting module
 
 For `dao-voting-token-staked`, this is the instantiation message:
