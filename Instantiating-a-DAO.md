@@ -221,7 +221,7 @@ The values we need are:
 - Admin factory contract that instantiates a contract with its admin set to its own address
 - DAO Code IDs
 
-These can be found in [`packages/utils/constants/chains.ts`](https://github.com/DA0-DA0/dao-dao-ui/blob/development/packages/utils/constants/chains.ts) for all of the chains DAO DAO is deployed on.
+These can be found in [`packages/utils/constants/codeIds.json`](https://github.com/DA0-DA0/dao-dao-ui/blob/development/packages/utils/constants/codeIds.json) for all of the chains DAO DAO is deployed on.
 
 ### Values
 
